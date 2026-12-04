@@ -398,6 +398,37 @@ window.WORKS = [
         phph: "corporate-portal"
       },
       {
+        id: "lp-railroom",
+        cat: { ja: "EC デモサイト", en: "E-commerce demo" },
+        title: { ja: "RAIL ROOM ハンガーラック型アパレル EC デモ", en: "RAIL ROOM hanger-rack apparel store demo" },
+        summary: {
+          ja: "ハンガーラックの服を左右に送り、試着室で回して確かめてから、バッグ → レジ → 購入完了まで進めるアパレル EC のデモサイト（決済なし・商品とブランドは架空）。",
+          en: "An apparel store demo: slide clothes along a hanger rack, turn them in the fitting room, then go bag → checkout → done (no payment; products and brand are fictional)."
+        },
+        challenge: {
+          ja: "一覧と商品ページを行き来する一般的な EC ではなく、店でラックの服を手に取るような感覚で選べる体験をつくりたかった。",
+          en: "Instead of the usual grid-and-product-page store, I wanted choosing clothes to feel like flicking through a rack in a shop."
+        },
+        did: {
+          ja: [
+            "ラックを左右に送って選び、試着室で服を回して確かめる UI を設計・実装",
+            "商品写真・回転動画・着用写真を生成AI で用意し、切り抜き・高精細化・色違いの染め直しを自動化",
+            "バッグ → レジ → 購入完了の導線と、375 / 768 / 1280px の画面テスト（Playwright）を整備"
+          ],
+          en: [
+            "Designed and built the rack you slide through and a fitting room where each garment turns",
+            "Produced product photos, turn videos and on-model shots with generative AI, and automated cut-outs, upscaling and recolouring",
+            "Built the bag → checkout → done flow, with Playwright screen tests at 375 / 768 / 1280px"
+          ]
+        },
+        tech: ["HTML / CSS / JavaScript", "Eleventy", "生成AI", "Playwright", "Vercel"],
+        role: { ja: "個人開発（企画〜実装〜公開）", en: "Personal build (concept to launch)" },
+        result: { ja: "デモとして公開中。ラックから試着、購入完了までをそのまま体験できます。", en: "Live as a demo — the whole flow from rack to fitting room to checkout can be tried as-is." },
+        link: "https://rail-room-rust.vercel.app/",
+        img: "assets/railroom-thumb.jpg",
+        phph: "rail-room-ec"
+      },
+      {
         id: "lp-grspace",
         cat: { ja: "紹介サイト", en: "Intro site" },
         title: { ja: "カメラアカウント紹介サイト", en: "Photo-account intro site" },
