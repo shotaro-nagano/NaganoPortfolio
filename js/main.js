@@ -59,15 +59,18 @@
       const tags = (w.tech || []).slice(0, 3).map((x) => `<span class="wt">${x}</span>`).join("");
       const ext = w.link ? `<a class="wf-ext" href="${w.link}" target="_blank" rel="noopener" aria-label="${t("work.open")}">${t("work.open")} ↗</a>` : "";
       const award = w.award ? `<span class="work-award"><span class="star"></span>${t("hi.award")}</span>` : "";
+      // a collection card opens a site picker instead of a single case study
+      const sites = siteList(w);
+      const cta = sites.length ? t("work.select") : t("work.view");
+      const count = sites.length ? `<span class="work-count">${String(sites.length).padStart(2, "0")} ${t("work.siteunit")}</span>` : "";
       return `
-      <article class="work${wide}${small} r-up" data-id="${w.id}" data-cursor="${t("work.view")}" tabindex="0" role="button" aria-label="${w.title[lang]}">
+      <article class="work${wide}${small} r-up" data-id="${w.id}" data-cursor="${cta}" tabindex="0" role="button" aria-label="${w.title[lang]}">
         <div class="work-media">
-          ${w.img
-            ? `<img class="work-img-bg" src="${w.img}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="work-img" src="${w.img}" alt="${w.title[lang]}" loading="lazy" decoding="async">`
-            : `<div class="ph ph-stripes"></div><span class="ph-tag">${w.phph || "media"}</span>`}
+          ${coverHtml(w, "work")}
+          ${count}
           <span class="work-num">${String(i + 1).padStart(2, "0")}</span>
           <div class="work-reveal"></div>
-          <div class="work-revtext"><span class="rev-pill">${t("work.view")} <span class="ar">→</span></span></div>
+          <div class="work-revtext"><span class="rev-pill">${cta} <span class="ar">→</span></span></div>
         </div>
         <div class="work-body">
           ${lock}
@@ -76,7 +79,7 @@
           ${award}
           <p class="work-sum">${w.summary[lang]}</p>
           <div class="work-tags">${tags}</div>
-          <div class="work-foot"><span class="wf-view">${t("work.view")} <span class="ar">→</span></span>${ext}</div>
+          <div class="work-foot"><span class="wf-view">${cta} <span class="ar">→</span></span>${ext}</div>
         </div>
       </article>`;
     }).join("");
@@ -110,11 +113,88 @@
     }).join("");
   }
 
-  /* ---------------- Works modal ---------------- */
+  /* ---------------- Works modal ----------------
+     A work is either a single case study, or a *collection*: a work that
+     carries `sites[]`. Opening a collection shows a picker; choosing a site
+     drills into that site's own case study, with a back link to the picker. */
   const modal = document.getElementById("work-modal");
-  function openModal(id) {
-    const w = works.find((x) => x.id === id);
-    if (!w || !modal) return;
+  // sites flagged `hidden` stay in the data but never render — flip the flag to restore one
+  function siteList(w) {
+    return Array.isArray(w && w.sites) ? w.sites.filter((s) => !s.hidden) : [];
+  }
+
+  /* A collection has no cover artwork of its own: it shows a mosaic built from
+     the sites that are currently visible, so hiding or restoring a site needs
+     no new image. Cells are 16:9 like the media box, so nothing gets cropped. */
+  function mosaicHtml(sites) {
+    const n = Math.min(sites.length, 4);
+    const stripe = `<span class="mz-cell"><span class="ph ph-stripes"></span></span>`;
+    const cells = sites.slice(0, 4).map((s) => s.img
+      ? `<span class="mz-cell"><img src="${s.img}" alt="" loading="lazy" decoding="async"></span>`
+      : stripe);
+    while (n >= 3 && cells.length < 4) cells.push(stripe);   // keep the 2×2 shape
+    return `<div class="mosaic" data-n="${n}" aria-hidden="true">${cells.join("")}</div>`;
+  }
+
+  // `p` is the class prefix of the surrounding media box: "work" (grid) or "wm" (modal)
+  function coverHtml(w, p) {
+    const sites = siteList(w);
+    if (sites.length) return mosaicHtml(sites);
+    if (w.img) {
+      return `<img class="${p}-img-bg" src="${w.img}" alt="" aria-hidden="true" loading="lazy" decoding="async">` +
+             `<img class="${p}-img" src="${w.img}" alt="${w.title[lang]}" loading="lazy" decoding="async">`;
+    }
+    return p === "work"
+      ? `<div class="ph ph-stripes"></div><span class="ph-tag">${w.phph || "media"}</span>`
+      : `<div class="ph ph-stripes"></div><div class="ph-label">${w.phph || "media"}</div>`;
+  }
+
+  function headHtml(w, parent) {
+    const back = parent ? `<button class="wm-back" type="button"><span class="ar">←</span>${t("wm.back")}</button>` : "";
+    return `
+      <div class="wm-head">
+        <div class="wm-headl">${back}<div class="wm-cat"><span class="d"></span>${w.cat[lang]}</div></div>
+        <button class="wm-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      </div>`;
+  }
+
+  /* Collection view: the site picker */
+  function pickerHtml(w) {
+    const sites = siteList(w);
+    const cards = sites.map((s) => {
+      const tags = (s.tech || []).slice(0, 2).map((x) => `<span class="wt">${x}</span>`).join("");
+      const foot = s.link
+        ? `<a class="ws-ext" href="${s.link}" target="_blank" rel="noopener" aria-label="${t("work.open")}">${t("work.open")} ↗</a>`
+        : `<span class="ws-arch">${t("work.archived")}</span>`;
+      return `
+      <article class="wsite" data-site="${s.id}" data-cursor="${t("work.view")}" tabindex="0" role="button" aria-label="${s.title[lang]}">
+        <div class="wsite-media">${s.img
+          ? `<img class="ws-bg" src="${s.img}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="ws-img" src="${s.img}" alt="${s.title[lang]}" loading="lazy" decoding="async">`
+          : `<div class="ph ph-stripes"></div>`}</div>
+        <div class="wsite-body">
+          <div class="wsite-cat"><span class="d"></span>${s.cat[lang]}</div>
+          <h3>${s.title[lang]}</h3>
+          <p class="wsite-sum">${s.summary[lang]}</p>
+          <div class="wsite-tags">${tags}</div>
+          <div class="wsite-foot"><span class="ws-view">${t("work.view")} <span class="ar">→</span></span>${foot}</div>
+        </div>
+      </article>`;
+    }).join("");
+    return `
+      <div class="wm-body">
+        <div class="wm-media">${coverHtml(w, "wm")}</div>
+        <h2>${w.title[lang]}</h2>
+        <p class="wm-summary">${w.summary[lang]}</p>
+        <div class="wm-block wm-block--sites">
+          <div class="wm-k"><span class="n">${String(sites.length).padStart(2, "0")}</span>${t("wm.sites")}</div>
+          <p class="wm-sitelead">${t("wm.sitelead")}</p>
+          <div class="wm-sites">${cards}</div>
+        </div>
+      </div>`;
+  }
+
+  /* Single case study — used for a plain work and for a site inside a collection */
+  function detailHtml(w) {
     const did = (w.did[lang] || []).map((d, idx) => {
       const badge = (w.awardIndex === idx) ? ` <span class="award-tag"><span class="star"></span>${t("hi.award")}</span>` : "";
       return `<li><span>${d}${badge}</span></li>`;
@@ -129,15 +209,9 @@
     if (w.link) actions.push(`<a class="btn btn--primary magnetic" href="${w.link}" target="_blank" rel="noopener"><span class="btn-t">${t("work.open")}</span><span class="btn-arrow">↗</span></a>`);
     const actionsHtml = (conf || actions.length) ? `<div class="wm-actions">${conf}${actions.join("")}</div>` : "";
 
-    modal.querySelector(".wm-inner").innerHTML = `
-      <div class="wm-head">
-        <div class="wm-cat"><span class="d"></span>${w.cat[lang]}</div>
-        <button class="wm-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-      </div>
+    return `
       <div class="wm-body">
-        <div class="wm-media">${w.img
-          ? `<img class="wm-img-bg" src="${w.img}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="wm-img" src="${w.img}" alt="${w.title[lang]}" loading="lazy" decoding="async">`
-          : `<div class="ph ph-stripes"></div><div class="ph-label">${w.phph || "media"}</div>`}</div>
+        <div class="wm-media">${coverHtml(w, "wm")}</div>
         <h2>${w.title[lang]}</h2>
         <p class="wm-summary">${w.summary[lang]}</p>
         <div class="wm-block"><div class="wm-k"><span class="n">01</span>${t("wm.challenge")}</div><p>${w.challenge[lang]}</p></div>
@@ -146,20 +220,53 @@
         <div class="wm-block"><div class="wm-k"><span class="n">04</span>${t("wm.result")}</div><p class="wm-result">${result}</p></div>
       </div>
       ${actionsHtml}`;
+  }
 
-    modal.querySelector(".wm-close").addEventListener("click", closeModal);
+  function stageModal(delay) {
+    if (!hasGSAP || REDUCE) return;
+    const items = modal.querySelectorAll(
+      ".wm-media, .wm-body > h2, .wm-summary, .wm-block:not(.wm-block--sites), .wm-block--sites .wm-k, .wm-sitelead, .wsite"
+    );
+    gsap.fromTo(items,
+      { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: "power3.out", delay: delay });
+    // visibility floor in case rAF is throttled
+    setTimeout(() => gsap.set(items, { y: 0, opacity: 1, clearProps: "transform" }), 1400 + delay * 1000);
+  }
+
+  // `parent` is the collection a site was reached from (null at the top level)
+  function renderModalView(w, parent, delay) {
+    const inner = modal.querySelector(".wm-inner");
+    const showPicker = !parent && siteList(w).length > 0;
+    inner.innerHTML = headHtml(w, parent) + (showPicker ? pickerHtml(w) : detailHtml(w));
+
+    inner.querySelector(".wm-close").addEventListener("click", closeModal);
+    const back = inner.querySelector(".wm-back");
+    if (back) back.addEventListener("click", () => renderModalView(parent, null, 0.05));
+    inner.querySelectorAll(".wsite").forEach((el) => {
+      const go = () => {
+        const s = siteList(w).find((x) => x.id === el.getAttribute("data-site"));
+        if (s) renderModalView(s, w, 0.05);
+      };
+      // a real link inside the card ("Open site") should navigate, not drill in
+      el.addEventListener("click", (e) => { if (e.target.closest("a")) return; go(); });
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+
+    const panel = modal.querySelector(".wm-panel");
+    if (panel) panel.scrollTop = 0;
     bindCursorTargets(modal);
+    initMagnetic(modal);
+    stageModal(delay);
+  }
+
+  function openModal(id) {
+    const w = works.find((x) => x.id === id);
+    if (!w || !modal) return;
+    renderModalView(w, null, 0.25);
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     if (window.lenisInstance) window.lenisInstance.stop();
     body.style.overflow = "hidden";
-    if (hasGSAP && !REDUCE) {
-      const items = modal.querySelectorAll(".wm-block, .wm-summary, .wm-media, h2");
-      gsap.fromTo(items,
-        { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: "power3.out", delay: 0.25 });
-      // visibility floor in case rAF is throttled
-      setTimeout(() => gsap.set(items, { y: 0, opacity: 1, clearProps: "transform" }), 1400);
-    }
   }
   function closeModal() {
     if (!modal) return;
@@ -205,9 +312,10 @@
   if (!window.bindCursorTargets) window.bindCursorTargets = function () {};
 
   /* ---------------- Magnetic ---------------- */
-  function initMagnetic() {
+  function initMagnetic(scope) {
     if (!POINTER_FINE || REDUCE) return;
-    document.querySelectorAll(".magnetic").forEach((el) => {
+    (scope || document).querySelectorAll(".magnetic").forEach((el) => {
+      if (el.__mbound) return; el.__mbound = true;
       const strength = parseFloat(el.getAttribute("data-mag")) || 0.35;
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect();
@@ -473,7 +581,8 @@
 
     // Works image parallax (subtle)
     if (!REDUCE) {
-      gsap.utils.toArray(".work .work-media .ph").forEach((img) => {
+      // direct child only — a mosaic's stripe cells must not drift inside their tile
+      gsap.utils.toArray(".work .work-media > .ph").forEach((img) => {
         gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: img.closest(".work"), start: "top bottom", end: "bottom top", scrub: true } });
       });
     }

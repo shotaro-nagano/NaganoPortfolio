@@ -55,6 +55,12 @@ window.I18N = {
     "work.confidential": "守秘のため非公開",
     "work.open": "サイトを開く",
     "work.case": "ケーススタディ",
+    "work.select": "サイトを選ぶ",
+    "work.siteunit": "サイト",
+    "work.archived": "公開終了",
+    "wm.sites": "収録サイト",
+    "wm.sitelead": "カードを選ぶと、そのサイトの詳細を表示します。",
+    "wm.back": "一覧へ戻る",
     "wm.challenge": "課題",
     "wm.did": "やったこと",
     "wm.tech": "使用技術",
@@ -127,6 +133,12 @@ window.I18N = {
     "work.confidential": "Confidential — private",
     "work.open": "Open site",
     "work.case": "Case study",
+    "work.select": "Choose a site",
+    "work.siteunit": "sites",
+    "work.archived": "Archived",
+    "wm.sites": "Sites in this collection",
+    "wm.sitelead": "Pick a card to see that site in detail.",
+    "wm.back": "Back to list",
     "wm.challenge": "Challenge",
     "wm.did": "What I did",
     "wm.tech": "Tech used",
@@ -303,51 +315,135 @@ window.WORKS = [
     phph: "pipeline diagram"
   },
   {
+    /* Collection: opening this work shows a picker of the sites below,
+       and choosing one drills into that site's own case study. */
     id: "lp",
-    group: "D",
-    cat: { ja: "ランディングページ", en: "Landing page" },
-    title: { ja: "ランディングページ制作", en: "Landing page" },
+    group: "A",
+    cat: { ja: "LP / サイト制作", en: "Landing pages & sites" },
+    title: { ja: "ランディングページ制作", en: "Landing page & site builds" },
     summary: {
-      ja: "AI を活用した制作フローの検証を兼ねて構築した試作 LP。表示速度と導線設計にこだわりました。",
-      en: "A prototype landing page built to validate an AI-assisted production flow, with care for speed and user flow."
+      ja: "個人・法人向けに制作した LP / サイトをまとめた制作集。構成・コピー設計から実装・公開まで一貫して担当しています。",
+      en: "A collection of landing pages and sites built for individuals and companies — structure and copy through to implementation and launch."
     },
-    challenge: {
-      ja: "LP 制作の型（構成・コピー・実装・デプロイ）を短期間で確立し、案件にそのまま転用できる状態にしたかった。",
-      en: "I wanted a repeatable LP playbook — structure, copy, implementation, deployment — ready to reuse on client work."
-    },
-    did: {
-      ja: ["構成・コピー設計から実装まで担当", "表示パフォーマンスを最適化", "クラウドへデプロイ・公開"],
-      en: ["Owned structure, copy and implementation", "Optimised loading performance", "Deployed and shipped to the cloud"]
-    },
-    tech: ["HTML / CSS / JavaScript", "Google Cloud Run"],
-    role: { ja: "個人開発（検証）", en: "Personal build (validation)" },
-    result: { ja: "制作フローを確立し、以降の LP・HP 案件の土台に。（現在は公開終了）", en: "Established the production flow that later web and LP work builds on. (No longer publicly hosted.)" },
-    img: "assets/lp-thumb.jpg",
-    phph: "landing-page"
-  },
-  {
-    id: "grspace",
-    group: "D",
-    cat: { ja: "紹介サイト", en: "Intro site" },
-    title: { ja: "カメラアカウント紹介サイト", en: "Photo-account intro site" },
-    summary: {
-      ja: "自身の写真 Instagram（@nyagagram）の紹介・導線サイト。サイトから Instagram へ遷移できます。",
-      en: "An intro and gateway site for my photography Instagram (@nyagagram). Visitors flow straight through to Instagram."
-    },
-    challenge: {
-      ja: "写真アカウントの世界観を伝え、フォローへの導線をつくりたかった。",
-      en: "I wanted to convey the feel of the photo account and create a clean path to follow it."
-    },
-    did: {
-      ja: ["写真を主役にしたミニマルな構成を設計", "Instagram への導線を実装"],
-      en: ["Designed a minimal, photo-first layout", "Built the flow through to Instagram"]
-    },
-    tech: ["HTML / CSS / JavaScript", "Vercel"],
-    role: { ja: "個人開発（企画〜実装）", en: "Personal build (concept to implementation)" },
-    result: { ja: "公開・運用中。Instagram と相互送客。", en: "Live and in use; mutual traffic with Instagram." },
-    link: "https://gr-space-nagano.vercel.app/",
-    img: "assets/grspace-thumb.jpg",
-    phph: "gr-space-intro"
+    tech: ["HTML / CSS / JavaScript", "Vercel", "Google Cloud Run"],
+    role: { ja: "個人受託 / 個人開発", en: "Freelance & personal builds" },
+    /* no `img`: the cover is a mosaic generated from the visible sites below */
+    phph: "landing-page collection",
+    sites: [
+      {
+        id: "lp-fanclub",
+        /* 非公開中。`hidden: true` の行を消すだけで復活します
+           （カード枚数・件数バッジ・カバー画像はすべて自動で追従します）。 */
+        hidden: true,
+        cat: { ja: "ファンクラブ LP", en: "Fan-club landing page" },
+        title: { ja: "プロ野球選手 オフィシャルファンクラブ LP", en: "Pro-baseball official fan-club LP" },
+        summary: {
+          ja: "プロ野球・西川龍馬選手のオフィシャルファンクラブ LP。プラン比較から入会までを 1 ページで完結させています。",
+          en: "The official fan-club landing page for pro-baseball player Ryoma Nishikawa — plan comparison through to sign-up, all on one page."
+        },
+        challenge: {
+          ja: "会員プランが 2 種類あり特典も多いため、情報量を保ったまま「どちらに入るか」で迷わせない構成が必要だった。",
+          en: "Two membership plans with a long list of perks — the page had to carry all of it without making the choice confusing."
+        },
+        did: {
+          ja: [
+            "ヒーロー → コンセプト → 特典 → 料金 → FAQ → プロフィールの 1 カラム構成を設計",
+            "2 プランの比較と、特典カードを開くモーダル詳細を実装",
+            "スクロール連動アニメーションと追従 CTA で入会導線を常時確保",
+            "Vercel へデプロイし、ファビコン / アプリアイコンまで整備"
+          ],
+          en: [
+            "Designed the single-column flow: hero → concept → benefits → price → FAQ → profile",
+            "Built the two-plan comparison and the modal detail behind each benefit card",
+            "Kept the sign-up path always reachable with scroll-linked motion and a sticky CTA",
+            "Deployed on Vercel, down to favicons and app icons"
+          ]
+        },
+        tech: ["HTML / CSS / JavaScript", "Claude Design", "Vercel"],
+        role: { ja: "個人受託（構成〜実装〜公開）", en: "Freelance build (structure, implementation, launch)" },
+        result: { ja: "入会導線を 1 ページに集約し、公開・運用中。", en: "Consolidated the sign-up flow into one page; live and in use." },
+        link: "https://baseball-nishikawa.vercel.app/",
+        img: "assets/fanclub-thumb.jpg",
+        phph: "fan-club-lp"
+      },
+      {
+        id: "lp-kroom",
+        cat: { ja: "コーポレートサイト", en: "Corporate site" },
+        title: { ja: "Kroom・ゲンソウ / サンテヒルズゴルフ倶楽部 サイト", en: "Kroom & Genso / Sante Hills Golf site" },
+        summary: {
+          ja: "鹿児島のリフォーム・空間設計・不動産（有限会社Kroom／株式会社ゲンソウ）と、天然芝ショートコース「サンテヒルズゴルフ倶楽部」の 2 事業を 1 ドメインにまとめたサイト。",
+          en: "One domain for two businesses: Kroom / Genso (renovation, interior design and real estate in Kagoshima) and Sante Hills Golf, a natural-turf short course."
+        },
+        challenge: {
+          ja: "事業内容の異なる 2 ブランドを同じドメインで扱うため、訪問者を迷わせずに目的のサイトへ振り分ける入口が必要だった。",
+          en: "Two very different brands share one domain, so the entry point had to route visitors to the right site without hesitation."
+        },
+        did: {
+          ja: [
+            "トップに 2 ブランドの振り分けポータルを設計し、各サイトへ導線を分岐",
+            "リフォーム・不動産側とゴルフ倶楽部側、それぞれのページを構築",
+            "構造化データ（JSON-LD）と店舗情報を整備し、独自ドメインで公開"
+          ],
+          en: [
+            "Designed a two-brand portal on the top page that splits visitors to the right site",
+            "Built the renovation/real-estate pages and the golf-club pages",
+            "Added JSON-LD structured data and business details, and shipped it on its own domain"
+          ]
+        },
+        tech: ["HTML / CSS / JavaScript", "JSON-LD", "Google Fonts"],
+        role: { ja: "個人受託（制作〜公開）", en: "Freelance build (production to launch)" },
+        result: { ja: "2 事業の入口を 1 ドメインに統合し、公開・運用中。", en: "Merged both businesses behind a single entry point; live and in use." },
+        link: "https://kroomgenso.com/",
+        img: "assets/kroom-thumb.jpg",
+        phph: "corporate-portal"
+      },
+      {
+        id: "lp-grspace",
+        cat: { ja: "紹介サイト", en: "Intro site" },
+        title: { ja: "カメラアカウント紹介サイト", en: "Photo-account intro site" },
+        summary: {
+          ja: "自身の写真 Instagram（@nyagagram）の紹介・導線サイト。サイトから Instagram へ遷移できます。",
+          en: "An intro and gateway site for my photography Instagram (@nyagagram). Visitors flow straight through to Instagram."
+        },
+        challenge: {
+          ja: "写真アカウントの世界観を伝え、フォローへの導線をつくりたかった。",
+          en: "I wanted to convey the feel of the photo account and create a clean path to follow it."
+        },
+        did: {
+          ja: ["写真を主役にしたミニマルな構成を設計", "Instagram への導線を実装"],
+          en: ["Designed a minimal, photo-first layout", "Built the flow through to Instagram"]
+        },
+        tech: ["HTML / CSS / JavaScript", "Vercel"],
+        role: { ja: "個人開発（企画〜実装）", en: "Personal build (concept to implementation)" },
+        result: { ja: "公開・運用中。Instagram と相互送客。", en: "Live and in use; mutual traffic with Instagram." },
+        link: "https://gr-space-nagano.vercel.app/",
+        img: "assets/grspace-thumb.jpg",
+        phph: "gr-space-intro"
+      },
+      {
+        id: "lp-proto",
+        archived: true,
+        cat: { ja: "試作 LP", en: "Prototype LP" },
+        title: { ja: "AI 制作フロー検証 LP", en: "AI-flow validation LP" },
+        summary: {
+          ja: "AI を活用した制作フローの検証を兼ねて構築した試作 LP。表示速度と導線設計にこだわりました。",
+          en: "A prototype landing page built to validate an AI-assisted production flow, with care for speed and user flow."
+        },
+        challenge: {
+          ja: "LP 制作の型（構成・コピー・実装・デプロイ）を短期間で確立し、案件にそのまま転用できる状態にしたかった。",
+          en: "I wanted a repeatable LP playbook — structure, copy, implementation, deployment — ready to reuse on client work."
+        },
+        did: {
+          ja: ["構成・コピー設計から実装まで担当", "表示パフォーマンスを最適化", "クラウドへデプロイ・公開"],
+          en: ["Owned structure, copy and implementation", "Optimised loading performance", "Deployed and shipped to the cloud"]
+        },
+        tech: ["HTML / CSS / JavaScript", "Google Cloud Run"],
+        role: { ja: "個人開発（検証）", en: "Personal build (validation)" },
+        result: { ja: "制作フローを確立し、以降の LP・HP 案件の土台に。（現在は公開終了）", en: "Established the production flow that later web and LP work builds on. (No longer publicly hosted.)" },
+        img: "assets/lp-thumb.jpg",
+        phph: "landing-page"
+      }
+    ]
   },
   {
     id: "ec",
