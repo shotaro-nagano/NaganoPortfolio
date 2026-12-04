@@ -321,8 +321,7 @@ window.WORKS = [
     },
     tech: ["HTML / CSS / JavaScript", "Google Cloud Run"],
     role: { ja: "個人開発（検証）", en: "Personal build (validation)" },
-    result: { ja: "制作フローを確立し、以降の LP・HP 案件の土台に。", en: "Established the production flow that later web and LP work builds on." },
-    link: "https://rail-room-rust.vercel.app/",
+    result: { ja: "制作フローを確立し、以降の LP・HP 案件の土台に。（現在は公開終了）", en: "Established the production flow that later web and LP work builds on. (No longer publicly hosted.)" },
     img: "assets/lp-thumb.jpg",
     phph: "landing-page"
   },
