@@ -429,6 +429,37 @@ window.WORKS = [
         phph: "rail-room-ec"
       },
       {
+        id: "lp-photojapan",
+        cat: { ja: "サービスサイト", en: "Service site" },
+        title: { ja: "Sample Photo Japan 訪日旅行者向け出張撮影サイト（デモ）", en: "Sample Photo Japan: on-location photo shoots for visitors (demo)" },
+        summary: {
+          ja: "日本を旅行する海外のお客様向けに、着物フォトや記念写真の出張撮影を案内する提案用のデモサイト。トップ・プラン・予約・お問い合わせなど 8 ページで構成しています。",
+          en: "A proposal demo for an on-location photo service aimed at overseas travellers in Japan — kimono shoots and keepsake photos — across 8 pages including plans, booking and contact."
+        },
+        challenge: {
+          ja: "初めて日本を訪れる人が、撮りたいシーンからプランと料金を選び、迷わず予約まで進める構成が必要だった。",
+          en: "First-time visitors needed to go from the scene they want to shoot to a plan, a price and a booking without getting lost."
+        },
+        did: {
+          ja: [
+            "トップ・撮影プラン・予約・お問い合わせ・店舗情報・会社概要・採用・利用規約の 8 ページを設計・実装",
+            "撮りたいシーンを選ぶと、おすすめのプランを示す仕組みを実装",
+            "予約フォームで、プランとオプションを選ぶと見積もりがその場で変わるように実装（送信はしないモック）"
+          ],
+          en: [
+            "Designed and built 8 pages: top, plans, booking, contact, studio, company, careers and terms",
+            "Built a scene picker that highlights the recommended plan",
+            "Made the booking form update the estimate as plans and options change (a mock that never submits)"
+          ]
+        },
+        tech: ["HTML / CSS / JavaScript", "Vercel"],
+        role: { ja: "提案用デモ（構成〜実装〜公開）", en: "Proposal demo (structure, implementation, launch)" },
+        result: { ja: "提案用のデモとして公開中。料金・数値・お客様の声はすべてサンプルです。", en: "Live as a proposal demo; all prices, figures and reviews are samples." },
+        link: "https://cw-13639831.vercel.app/",
+        img: "assets/photojapan-thumb.jpg",
+        phph: "photo-service-site"
+      },
+      {
         id: "lp-grspace",
         cat: { ja: "紹介サイト", en: "Intro site" },
         title: { ja: "カメラアカウント紹介サイト", en: "Photo-account intro site" },
