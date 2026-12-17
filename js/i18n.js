@@ -165,6 +165,38 @@ window.I18N = {
 /* ---------- Works ---------- */
 window.WORKS = [
   {
+    id: "lp",
+    group: "B",
+    cat: { ja: "LP / サイト制作", en: "Landing pages & sites" },
+    title: { ja: "HP、LP制作", en: "Website & landing page builds" },
+    summary: {
+      ja: "制作したホームページと LP をまとめたカタログサイト「Kaname」。色見本帖のようにめくって、サイトを選べます。",
+      en: "Kaname, a catalogue of the websites and landing pages I have built. Flick through them like a colour swatch book and pick one to view."
+    },
+    challenge: {
+      ja: "リンクを並べるだけでは、サイトごとの違いが伝わりにくい。見比べながら選べる見せ方が必要だった。",
+      en: "A plain list of links does little to show how each site differs. It needed a way to compare them while choosing."
+    },
+    did: {
+      ja: [
+        "掲載しているホームページ・LP を、構成・コピー設計から実装・公開まで担当",
+        "サイトを 1 枚ずつの札にし、3D の見本帖をめくって選ぶ画面を実装",
+        "業種での絞り込み、一覧表示、PC / スマホ幅の表示切り替えを実装"
+      ],
+      en: [
+        "Built the listed websites and landing pages, from structure and copy through to implementation and launch",
+        "Turned each site into a swatch card in a 3D fan deck you flick through",
+        "Added filtering by industry, a list view, and a PC / phone width switch"
+      ]
+    },
+    tech: ["HTML / CSS / JavaScript", "Three.js", "Vercel"],
+    role: { ja: "個人受託 / 個人開発", en: "Freelance & personal builds" },
+    result: { ja: "制作したサイトをまとめて見られるカタログとして公開中。", en: "Live as a single place to browse the sites I have built." },
+    link: "https://kaname-sites.vercel.app",
+    img: "assets/kaname-thumb.jpg",
+    phph: "site-catalogue"
+  },
+  {
     id: "kenki",
     group: "B",
     confidential: true,
@@ -313,38 +345,6 @@ window.WORKS = [
     result: { ja: "生成から投稿までの完全自動化を実現し、無人運用を検証。（現在はフローを終了）", en: "Achieved full automation from generation to posting and validated unattended runs. (The flow has since been retired.)" },
     img: "assets/n8n-thumb.jpg",
     phph: "pipeline diagram"
-  },
-  {
-    id: "lp",
-    group: "B",
-    cat: { ja: "LP / サイト制作", en: "Landing pages & sites" },
-    title: { ja: "HP、LP制作", en: "Website & landing page builds" },
-    summary: {
-      ja: "制作したホームページと LP をまとめたカタログサイト「Kaname」。色見本帖のようにめくって、サイトを選べます。",
-      en: "Kaname, a catalogue of the websites and landing pages I have built. Flick through them like a colour swatch book and pick one to view."
-    },
-    challenge: {
-      ja: "リンクを並べるだけでは、サイトごとの違いが伝わりにくい。見比べながら選べる見せ方が必要だった。",
-      en: "A plain list of links does little to show how each site differs. It needed a way to compare them while choosing."
-    },
-    did: {
-      ja: [
-        "掲載しているホームページ・LP を、構成・コピー設計から実装・公開まで担当",
-        "サイトを 1 枚ずつの札にし、3D の見本帖をめくって選ぶ画面を実装",
-        "業種での絞り込み、一覧表示、PC / スマホ幅の表示切り替えを実装"
-      ],
-      en: [
-        "Built the listed websites and landing pages, from structure and copy through to implementation and launch",
-        "Turned each site into a swatch card in a 3D fan deck you flick through",
-        "Added filtering by industry, a list view, and a PC / phone width switch"
-      ]
-    },
-    tech: ["HTML / CSS / JavaScript", "Three.js", "Vercel"],
-    role: { ja: "個人受託 / 個人開発", en: "Freelance & personal builds" },
-    result: { ja: "制作したサイトをまとめて見られるカタログとして公開中。", en: "Live as a single place to browse the sites I have built." },
-    link: "https://kaname-sites.vercel.app",
-    img: "assets/kaname-thumb.jpg",
-    phph: "site-catalogue"
   },
   {
     id: "ec",
