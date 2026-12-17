@@ -162,7 +162,9 @@ window.I18N = {
   }
 };
 
-/* ---------- Works ---------- */
+/* ---------- Works ----------
+   group: "B" = full width, "A" = 2 across, "D" = small (4 across on PC, 2 × 2 on
+   tablets and phones). "\u200b" in a title marks where a line may break. */
 window.WORKS = [
   {
     id: "lp",
@@ -235,62 +237,6 @@ window.WORKS = [
     phph: "confidential — diagram only"
   },
   {
-    id: "ttscore",
-    group: "A",
-    cat: { ja: "Web アプリ", en: "Web app" },
-    title: { ja: "卓球 得点チェック Web アプリ", en: "Table-tennis score tracker" },
-    summary: {
-      ja: "得点をリアルタイムに記録・確認できるスコアアプリ。現在は iOS アプリへ移行中（アプリ版は非公開）。",
-      en: "A scoring app that records and shows points in real time. Currently being ported to a native iOS app (the app build is private)."
-    },
-    challenge: {
-      ja: "試合中の得点管理を、紙やメモではなくその場で正確に・素早く扱いたい。観戦者にも分かりやすい表示が必要。",
-      en: "Score-keeping during matches needed to be fast and accurate on the spot — not on paper — and readable for spectators too."
-    },
-    did: {
-      ja: ["リアルタイムに得点を加算・補正できる UI を設計", "状態管理とスコアロジックを実装", "iOS ネイティブ版への移行を進行中"],
-      en: ["Designed a UI for incrementing and correcting scores in real time", "Built the state management and scoring logic", "Porting to a native iOS build (in progress)"]
-    },
-    tech: ["JavaScript", "Vercel"],
-    role: { ja: "個人開発（企画〜実装）", en: "Personal build (concept to implementation)" },
-    result: { ja: "Web 版を公開・運用中。iOS 版へ展開中。", en: "Web version live and in use; expanding to iOS." },
-    link: "https://project2-six-gules.vercel.app/",
-    img: "assets/ttscore-thumb.jpg",
-    phph: "score-tracker-ui"
-  },
-  {
-    id: "athlete",
-    group: "A",
-    confidential: true,
-    cat: { ja: "受託システム開発", en: "Contract development" },
-    title: { ja: "アスリート練習管理システム", en: "Athlete training manager" },
-    summary: {
-      ja: "月次の練習メニュー作成とコーチのフィードバック記録を一元管理するクラウド型システム。リーダーとして新規開発を主導しました。",
-      en: "A cloud system that manages monthly training menus and coaches' post-session feedback in one place. Led the greenfield build as team leader."
-    },
-    challenge: {
-      ja: "紙や個別ファイルに散らばっていた練習メニューと指導記録を一元化し、コーチと選手が同じ画面で確認・入力できる仕組みが必要だった。",
-      en: "Training menus and coaching notes were scattered across paper and files — coaches and athletes needed one shared place to view and enter them."
-    },
-    did: {
-      ja: [
-        "要件整理・UI/UX 設計から管理画面・入力画面の開発までを担当",
-        "試合結果をリアルタイムに記録し、得失点率を自動計算する試合記録機能を開発",
-        "Docker による開発環境の構築手順を整備し、単体・結合テスト、パフォーマンス改善、リリース・運用支援まで実施"
-      ],
-      en: [
-        "Owned requirements, UI/UX design and development of the admin and input screens",
-        "Built a match-recording feature that logs results in real time and auto-computes point ratios",
-        "Documented the Docker dev-environment setup and handled unit/integration testing, performance tuning, release and operations"
-      ]
-    },
-    tech: ["Java 21", "Spring Boot", "Thymeleaf", "jQuery", "MySQL", "AWS", "Docker", "CircleCI"],
-    role: { ja: "リーダー", en: "Team lead" },
-    result: { ja: "クラウド型の練習管理・試合記録システムとしてリリースし、運用支援まで担当。（参照権限のためリンクは非公開）", en: "Shipped as a cloud training-management and match-recording system, through to operational support. (Link private due to access restrictions.)" },
-    img: "assets/athlete-thumb.jpg",
-    phph: "training-manager"
-  },
-  {
     id: "aidesign",
     group: "A",
     cat: { ja: "AI ツール", en: "AI tool" },
@@ -347,10 +293,66 @@ window.WORKS = [
     phph: "pipeline diagram"
   },
   {
+    id: "ttscore",
+    group: "D",
+    cat: { ja: "Web アプリ", en: "Web app" },
+    title: { ja: "卓球 得点チェック Web アプリ", en: "Table-tennis score tracker" },
+    summary: {
+      ja: "得点をリアルタイムに記録・確認できるスコアアプリ。現在は iOS アプリへ移行中（アプリ版は非公開）。",
+      en: "A scoring app that records and shows points in real time. Currently being ported to a native iOS app (the app build is private)."
+    },
+    challenge: {
+      ja: "試合中の得点管理を、紙やメモではなくその場で正確に・素早く扱いたい。観戦者にも分かりやすい表示が必要。",
+      en: "Score-keeping during matches needed to be fast and accurate on the spot — not on paper — and readable for spectators too."
+    },
+    did: {
+      ja: ["リアルタイムに得点を加算・補正できる UI を設計", "状態管理とスコアロジックを実装", "iOS ネイティブ版への移行を進行中"],
+      en: ["Designed a UI for incrementing and correcting scores in real time", "Built the state management and scoring logic", "Porting to a native iOS build (in progress)"]
+    },
+    tech: ["JavaScript", "Vercel"],
+    role: { ja: "個人開発（企画〜実装）", en: "Personal build (concept to implementation)" },
+    result: { ja: "Web 版を公開・運用中。iOS 版へ展開中。", en: "Web version live and in use; expanding to iOS." },
+    link: "https://project2-six-gules.vercel.app/",
+    img: "assets/ttscore-thumb.jpg",
+    phph: "score-tracker-ui"
+  },
+  {
+    id: "athlete",
+    group: "D",
+    confidential: true,
+    cat: { ja: "受託システム開発", en: "Contract development" },
+    title: { ja: "アスリート\u200b練習管理\u200bシステム", en: "Athlete training manager" },
+    summary: {
+      ja: "月次の練習メニュー作成とコーチのフィードバック記録を一元管理するクラウド型システム。リーダーとして新規開発を主導しました。",
+      en: "A cloud system that manages monthly training menus and coaches' post-session feedback in one place. Led the greenfield build as team leader."
+    },
+    challenge: {
+      ja: "紙や個別ファイルに散らばっていた練習メニューと指導記録を一元化し、コーチと選手が同じ画面で確認・入力できる仕組みが必要だった。",
+      en: "Training menus and coaching notes were scattered across paper and files — coaches and athletes needed one shared place to view and enter them."
+    },
+    did: {
+      ja: [
+        "要件整理・UI/UX 設計から管理画面・入力画面の開発までを担当",
+        "試合結果をリアルタイムに記録し、得失点率を自動計算する試合記録機能を開発",
+        "Docker による開発環境の構築手順を整備し、単体・結合テスト、パフォーマンス改善、リリース・運用支援まで実施"
+      ],
+      en: [
+        "Owned requirements, UI/UX design and development of the admin and input screens",
+        "Built a match-recording feature that logs results in real time and auto-computes point ratios",
+        "Documented the Docker dev-environment setup and handled unit/integration testing, performance tuning, release and operations"
+      ]
+    },
+    tech: ["Java 21", "Spring Boot", "Thymeleaf", "jQuery", "MySQL", "AWS", "Docker", "CircleCI"],
+    role: { ja: "リーダー", en: "Team lead" },
+    result: { ja: "クラウド型の練習管理・試合記録システムとしてリリースし、運用支援まで担当。（参照権限のためリンクは非公開）", en: "Shipped as a cloud training-management and match-recording system, through to operational support. (Link private due to access restrictions.)" },
+    img: "assets/athlete-thumb.jpg",
+    phph: "training-manager"
+  },
+  {
     id: "ec",
-    group: "A",
+    group: "D",
     cat: { ja: "EC サイト", en: "E-commerce" },
-    title: { ja: "個人向けアパレル EC サイト", en: "Apparel e-commerce site" },
+    title: { ja: "個人向け\u200bアパレル EC サイト", en: "Apparel e-commerce site" },
     summary: {
       ja: "知人のアパレルブランド向けに AI を活用して制作した EC サイト。商品掲載から購入導線まで設計しました。",
       en: "An apparel e-commerce site built for an acquaintance's brand with AI-assisted production — from product pages to the purchase flow."
@@ -371,10 +373,10 @@ window.WORKS = [
   },
   {
     id: "shift",
-    group: "A",
+    group: "D",
     confidential: true,
     cat: { ja: "業務改善 / GAS", en: "Ops automation / GAS" },
-    title: { ja: "シフト管理システム", en: "Shift management system" },
+    title: { ja: "シフト管理\u200bシステム", en: "Shift management system" },
     summary: {
       ja: "知人企業のシフト作成・管理を Google スプレッドシート + GAS で自動化した業務改善ツール。",
       en: "An internal tool that automates shift planning and management with Google Sheets + GAS for an acquaintance's company."

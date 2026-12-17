@@ -502,10 +502,11 @@ section { position: relative; }
 .work {
   grid-column: span 6; position: relative; border: 1px solid var(--line); border-radius: 4px;
   overflow: hidden; background: var(--bg-elev); cursor: pointer; isolation: isolate;
+  display: flex; flex-direction: column;   /* lets the body fill the card, so footers line up across a row */
 }
 .work.wide { grid-column: span 12; }
-.work.small { grid-column: span 3; }   /* secondary works: 4 across on PC/tablet */
-.work .work-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); }
+.work.small { grid-column: span 3; }   /* secondary works: 4 across on PC (2 × 2 below, see "Small work cards") */
+.work .work-media { flex: 0 0 auto; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); }
 .work.wide .work-media { aspect-ratio: 21 / 9; }
 .work .ph { position:absolute; inset:0; }
 /* blurred copy fills the letterbox area so the full (contained) banner reads cleanly */
@@ -526,7 +527,7 @@ section { position: relative; }
 .work:hover .work-revtext .rev-pill .ar { transform: translateX(4px); }
 .work .work-num { position:absolute; right: clamp(0.9rem,2vw,1.5rem); bottom: clamp(0.4rem,1.4vw,0.9rem); z-index:1; font-family: var(--font-mono); font-weight:700; font-size: clamp(2.6rem,6vw,4.2rem); line-height:1; color: transparent; -webkit-text-stroke: 1.2px var(--line-strong); letter-spacing:-0.04em; }
 .work .ph-tag { position:absolute; left: clamp(0.9rem,2vw,1.4rem); top: clamp(0.9rem,2vw,1.4rem); z-index:1; font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing:0.1em; text-transform: uppercase; color: var(--fg-dim); border:1px dashed var(--line-strong); padding:.35em .7em; border-radius:2px; background: color-mix(in srgb, var(--bg-elev) 55%, transparent); }
-.work-body { padding: clamp(1.3rem, 2vw, 1.9rem); display: flex; flex-direction: column; gap: 0.85rem; }
+.work-body { flex: 1; padding: clamp(1.3rem, 2vw, 1.9rem); display: flex; flex-direction: column; gap: 0.85rem; }
 /* President's-Award badge on the card (same look as the modal badge) */
 .work-body .work-award { align-self:flex-start; display:inline-flex; align-items:center; gap:.5em; font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing:.08em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); padding:.45em .9em; border-radius:999px; box-shadow: 0 0 0 4px var(--accent-soft), 0 6px 18px -6px var(--accent-glow); position: relative; overflow: hidden; }
 .work-body .work-award .star { width:10px; height:10px; flex:0 0 auto; background: var(--accent-ink); clip-path: polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
@@ -538,7 +539,7 @@ section { position: relative; }
 .work-body .work-sum { color: var(--fg-dim); font-size: var(--fs-body); line-height: 1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .work-body .work-tags { display:flex; flex-wrap:wrap; gap:.5rem; }
 .work-body .work-tags .wt { font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing:0.02em; color: var(--fg-dim); border:1px solid var(--line); border-radius:999px; padding:.32em .8em; }
-.work-body .work-foot { margin-top:.2rem; padding-top:.9rem; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:1rem; font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing:0.08em; text-transform:uppercase; color: var(--fg-dim); }
+.work-body .work-foot { margin-top:auto; padding-top:.9rem; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:1rem; font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing:0.08em; text-transform:uppercase; color: var(--fg-dim); }
 .work-body .work-foot .wf-view { display:flex; gap:.55em; align-items:center; transition: color .3s; }
 .work:hover .work-body .work-foot .wf-view { color: var(--fg); }
 .work-body .work-foot .wf-view .ar { color: var(--accent-text); transition: transform .35s var(--ease-out); }
@@ -547,6 +548,42 @@ section { position: relative; }
 /* confidential badge — inline at the top of the card body (above category & title) on all sizes */
 .work .lock { align-self: flex-start; font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); padding: .4em .75em; border-radius: 999px; display:flex; gap:.5em; align-items:center; }
 .work .lock .lk-ic { width:6px; height:6px; background: var(--accent-ink); border-radius:50%; }
+
+/* ---- Small work cards ----
+   PC       (1001px-)    4 across, compact type
+   Tablet   (641-1000px) 2 x 2, same look as the regular cards
+   Phone    (-640px)     2 x 2, compact: image, label, title (the rest is in the detail view) */
+.work.small h3 { word-break: keep-all; overflow-wrap: break-word; }   /* break only at spaces and the marks in the title */
+.work.small .wf-view, .work.small .wf-ext, :lang(ja) .work.small .lock { white-space: nowrap; }
+@media (min-width: 1001px), (max-width: 640px) {
+  .work.small .work-media { aspect-ratio: 3 / 2; }   /* same ratio as the thumbnails: no letterbox */
+  .work.small .work-num { font-size: clamp(1.7rem, 2.6vw, 2.6rem); right: .7rem; bottom: .5rem; }
+  .work.small .lock, .work.small .work-cat, .work.small .work-foot { font-size: .72rem; letter-spacing: .04em; }
+  .work.small .lock { border-radius: 1rem; }   /* stays tidy when the English label takes two lines */
+  .work.small .work-foot { gap: .6rem; }
+}
+@media (min-width: 1001px) {
+  .work.small .work-body { padding: clamp(1rem, 1.5vw, 1.6rem); gap: .75rem; }
+  .work.small h3 { font-size: clamp(1.05rem, 1.45vw, 1.4rem); }
+  .work.small .work-sum { font-size: clamp(.84rem, 1vw, .95rem); line-height: 1.7; word-break: normal; -webkit-line-clamp: 3; }
+  .work.small .work-tags { gap: .4rem; }
+  .work.small .work-tags .wt { font-size: .68rem; letter-spacing: 0; padding: .3em .75em; white-space: nowrap; }
+}
+@media (max-width: 1000px) { .work.small { grid-column: span 6; } }
+@media (max-width: 640px) {
+  .work.small .work-body { padding: .85rem .75rem; gap: .55rem; }
+  .work.small h3 { font-size: clamp(.9rem, 4vw, 1.15rem); line-height: 1.4; }
+  .work.small .lock { font-size: .62rem; letter-spacing: 0; padding: .4em .7em; }
+  .work.small .work-cat { font-size: .66rem; }
+  .work.small .work-sum, .work.small .work-tags { display: none; }
+  .work.small .work-foot { padding-top: .65rem; letter-spacing: 0; }
+}
+@media (max-width: 350px) { .work.small { grid-column: span 12; } }   /* too narrow for two */
+/* not enough room for both labels: keep the external link as an icon with a finger-sized target */
+@media (min-width: 1001px) and (max-width: 1100px), (max-width: 640px) {
+  .work.small .wf-ext .tx { display: none; }
+  .work.small .wf-ext { padding: .8rem; margin: -.8rem; font-size: .9rem; line-height: 1; }
+}
 
 /* striped placeholder */
 .ph-stripes { background:
@@ -749,9 +786,8 @@ html.no-motion #scroll-progress { display: none; }
 @media (max-width: 640px) {
   /* phones: tighten the vertical rhythm between sections (was clamp(6rem,13vh,12rem)) */
   :root { --section-y: clamp(3.75rem, 8.5vh, 6rem); }
-  .work, .work.wide { grid-column: span 12; }
-  .work.small { grid-column: span 6; }   /* secondary works: 2 columns on mobile */
-  .work .work-media, .work.wide .work-media { aspect-ratio: 16 / 10; }
+  .work:not(.small) { grid-column: span 12; }
+  .work:not(.small) .work-media { aspect-ratio: 16 / 10; }
   .certs-grid { grid-template-columns: repeat(2, 1fr); }
   .htrack { gap: 1rem; padding-inline: var(--pad-x); }
   .htrack .spanel { flex-basis: 84vw; min-height: clamp(360px, 62vh, 500px); }

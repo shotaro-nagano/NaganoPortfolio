@@ -57,7 +57,7 @@
       const small = (w.group === "C" || w.group === "D") ? " small" : "";
       const lock = w.confidential ? `<div class="lock"><span class="lk-ic"></span><span>${t("work.confidential")}</span></div>` : "";
       const tags = (w.tech || []).slice(0, 3).map((x) => `<span class="wt">${x}</span>`).join("");
-      const ext = w.link ? `<a class="wf-ext" href="${w.link}" target="_blank" rel="noopener" aria-label="${t("work.open")}">${t("work.open")} ↗</a>` : "";
+      const ext = w.link ? `<a class="wf-ext" href="${w.link}" target="_blank" rel="noopener" aria-label="${t("work.open")}"><span class="tx">${t("work.open")}</span> ↗</a>` : "";
       const award = w.award ? `<span class="work-award"><span class="star"></span>${t("hi.award")}</span>` : "";
       // a collection card opens a site picker instead of a single case study
       const sites = siteList(w);
