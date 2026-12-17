@@ -315,201 +315,40 @@ window.WORKS = [
     phph: "pipeline diagram"
   },
   {
-    /* Collection: opening this work shows a picker of the sites below,
-       and choosing one drills into that site's own case study. */
     id: "lp",
-    group: "A",
+    group: "B",
     cat: { ja: "LP / サイト制作", en: "Landing pages & sites" },
-    title: { ja: "ランディングページ制作", en: "Landing page & site builds" },
+    title: { ja: "HP、LP制作", en: "Website & landing page builds" },
     summary: {
-      ja: "個人・法人向けに制作した LP / サイトをまとめた制作集。構成・コピー設計から実装・公開まで一貫して担当しています。",
-      en: "A collection of landing pages and sites built for individuals and companies — structure and copy through to implementation and launch."
+      ja: "制作したホームページと LP をまとめたカタログサイト「Kaname」。色見本帖のようにめくって、サイトを選べます。",
+      en: "Kaname, a catalogue of the websites and landing pages I have built. Flick through them like a colour swatch book and pick one to view."
     },
-    tech: ["HTML / CSS / JavaScript", "Vercel", "Google Cloud Run"],
+    challenge: {
+      ja: "リンクを並べるだけでは、サイトごとの違いが伝わりにくい。見比べながら選べる見せ方が必要だった。",
+      en: "A plain list of links does little to show how each site differs. It needed a way to compare them while choosing."
+    },
+    did: {
+      ja: [
+        "掲載しているホームページ・LP を、構成・コピー設計から実装・公開まで担当",
+        "サイトを 1 枚ずつの札にし、3D の見本帖をめくって選ぶ画面を実装",
+        "業種での絞り込み、一覧表示、PC / スマホ幅の表示切り替えを実装"
+      ],
+      en: [
+        "Built the listed websites and landing pages, from structure and copy through to implementation and launch",
+        "Turned each site into a swatch card in a 3D fan deck you flick through",
+        "Added filtering by industry, a list view, and a PC / phone width switch"
+      ]
+    },
+    tech: ["HTML / CSS / JavaScript", "Three.js", "Vercel"],
     role: { ja: "個人受託 / 個人開発", en: "Freelance & personal builds" },
-    /* no `img`: the cover is a mosaic generated from the visible sites below */
-    phph: "landing-page collection",
-    sites: [
-      {
-        id: "lp-fanclub",
-        /* 非公開中。`hidden: true` の行を消すだけで復活します
-           （カード枚数・件数バッジ・カバー画像はすべて自動で追従します）。 */
-        hidden: true,
-        cat: { ja: "ファンクラブ LP", en: "Fan-club landing page" },
-        title: { ja: "プロ野球選手 オフィシャルファンクラブ LP", en: "Pro-baseball official fan-club LP" },
-        summary: {
-          ja: "プロ野球・西川龍馬選手のオフィシャルファンクラブ LP。プラン比較から入会までを 1 ページで完結させています。",
-          en: "The official fan-club landing page for pro-baseball player Ryoma Nishikawa — plan comparison through to sign-up, all on one page."
-        },
-        challenge: {
-          ja: "会員プランが 2 種類あり特典も多いため、情報量を保ったまま「どちらに入るか」で迷わせない構成が必要だった。",
-          en: "Two membership plans with a long list of perks — the page had to carry all of it without making the choice confusing."
-        },
-        did: {
-          ja: [
-            "ヒーロー → コンセプト → 特典 → 料金 → FAQ → プロフィールの 1 カラム構成を設計",
-            "2 プランの比較と、特典カードを開くモーダル詳細を実装",
-            "スクロール連動アニメーションと追従 CTA で入会導線を常時確保",
-            "Vercel へデプロイし、ファビコン / アプリアイコンまで整備"
-          ],
-          en: [
-            "Designed the single-column flow: hero → concept → benefits → price → FAQ → profile",
-            "Built the two-plan comparison and the modal detail behind each benefit card",
-            "Kept the sign-up path always reachable with scroll-linked motion and a sticky CTA",
-            "Deployed on Vercel, down to favicons and app icons"
-          ]
-        },
-        tech: ["HTML / CSS / JavaScript", "Claude Design", "Vercel"],
-        role: { ja: "個人受託（構成〜実装〜公開）", en: "Freelance build (structure, implementation, launch)" },
-        result: { ja: "入会導線を 1 ページに集約し、公開・運用中。", en: "Consolidated the sign-up flow into one page; live and in use." },
-        link: "https://baseball-nishikawa.vercel.app/",
-        img: "assets/fanclub-thumb.jpg",
-        phph: "fan-club-lp"
-      },
-      {
-        id: "lp-kroom",
-        cat: { ja: "コーポレートサイト", en: "Corporate site" },
-        title: { ja: "Kroom・ゲンソウ / サンテヒルズゴルフ倶楽部 サイト", en: "Kroom & Genso / Sante Hills Golf site" },
-        summary: {
-          ja: "鹿児島のリフォーム・空間設計・不動産（有限会社Kroom／株式会社ゲンソウ）と、天然芝ショートコース「サンテヒルズゴルフ倶楽部」の 2 事業を 1 ドメインにまとめたサイト。",
-          en: "One domain for two businesses: Kroom / Genso (renovation, interior design and real estate in Kagoshima) and Sante Hills Golf, a natural-turf short course."
-        },
-        challenge: {
-          ja: "事業内容の異なる 2 ブランドを同じドメインで扱うため、訪問者を迷わせずに目的のサイトへ振り分ける入口が必要だった。",
-          en: "Two very different brands share one domain, so the entry point had to route visitors to the right site without hesitation."
-        },
-        did: {
-          ja: [
-            "トップに 2 ブランドの振り分けポータルを設計し、各サイトへ導線を分岐",
-            "リフォーム・不動産側とゴルフ倶楽部側、それぞれのページを構築",
-            "構造化データ（JSON-LD）と店舗情報を整備し、独自ドメインで公開"
-          ],
-          en: [
-            "Designed a two-brand portal on the top page that splits visitors to the right site",
-            "Built the renovation/real-estate pages and the golf-club pages",
-            "Added JSON-LD structured data and business details, and shipped it on its own domain"
-          ]
-        },
-        tech: ["HTML / CSS / JavaScript", "JSON-LD", "Google Fonts"],
-        role: { ja: "個人受託（制作〜公開）", en: "Freelance build (production to launch)" },
-        result: { ja: "2 事業の入口を 1 ドメインに統合し、公開・運用中。", en: "Merged both businesses behind a single entry point; live and in use." },
-        link: "https://kroomgenso.com/",
-        img: "assets/kroom-thumb.jpg",
-        phph: "corporate-portal"
-      },
-      {
-        id: "lp-railroom",
-        cat: { ja: "EC デモサイト", en: "E-commerce demo" },
-        title: { ja: "RAIL ROOM ハンガーラック型アパレル EC デモ", en: "RAIL ROOM hanger-rack apparel store demo" },
-        summary: {
-          ja: "ハンガーラックの服を左右に送り、試着室で回して確かめてから、バッグ → レジ → 購入完了まで進めるアパレル EC のデモサイト（決済なし・商品とブランドは架空）。",
-          en: "An apparel store demo: slide clothes along a hanger rack, turn them in the fitting room, then go bag → checkout → done (no payment; products and brand are fictional)."
-        },
-        challenge: {
-          ja: "一覧と商品ページを行き来する一般的な EC ではなく、店でラックの服を手に取るような感覚で選べる体験をつくりたかった。",
-          en: "Instead of the usual grid-and-product-page store, I wanted choosing clothes to feel like flicking through a rack in a shop."
-        },
-        did: {
-          ja: [
-            "ラックを左右に送って選び、試着室で服を回して確かめる UI を設計・実装",
-            "商品写真・回転動画・着用写真を生成AI で用意し、切り抜き・高精細化・色違いの染め直しを自動化",
-            "バッグ → レジ → 購入完了の導線と、375 / 768 / 1280px の画面テスト（Playwright）を整備"
-          ],
-          en: [
-            "Designed and built the rack you slide through and a fitting room where each garment turns",
-            "Produced product photos, turn videos and on-model shots with generative AI, and automated cut-outs, upscaling and recolouring",
-            "Built the bag → checkout → done flow, with Playwright screen tests at 375 / 768 / 1280px"
-          ]
-        },
-        tech: ["HTML / CSS / JavaScript", "Eleventy", "生成AI", "Playwright", "Vercel"],
-        role: { ja: "個人開発（企画〜実装〜公開）", en: "Personal build (concept to launch)" },
-        result: { ja: "デモとして公開中。ラックから試着、購入完了までをそのまま体験できます。", en: "Live as a demo — the whole flow from rack to fitting room to checkout can be tried as-is." },
-        link: "https://rail-room-rust.vercel.app/",
-        img: "assets/railroom-thumb.jpg",
-        phph: "rail-room-ec"
-      },
-      {
-        id: "lp-photojapan",
-        cat: { ja: "サービスサイト", en: "Service site" },
-        title: { ja: "Sample Photo Japan 訪日旅行者向け出張撮影サイト（デモ）", en: "Sample Photo Japan: on-location photo shoots for visitors (demo)" },
-        summary: {
-          ja: "日本を旅行する海外のお客様向けに、着物フォトや記念写真の出張撮影を案内する提案用のデモサイト。トップ・プラン・予約・お問い合わせなど 8 ページで構成しています。",
-          en: "A proposal demo for an on-location photo service aimed at overseas travellers in Japan — kimono shoots and keepsake photos — across 8 pages including plans, booking and contact."
-        },
-        challenge: {
-          ja: "初めて日本を訪れる人が、撮りたいシーンからプランと料金を選び、迷わず予約まで進める構成が必要だった。",
-          en: "First-time visitors needed to go from the scene they want to shoot to a plan, a price and a booking without getting lost."
-        },
-        did: {
-          ja: [
-            "トップ・撮影プラン・予約・お問い合わせ・店舗情報・会社概要・採用・利用規約の 8 ページを設計・実装",
-            "撮りたいシーンを選ぶと、おすすめのプランを示す仕組みを実装",
-            "予約フォームで、プランとオプションを選ぶと見積もりがその場で変わるように実装（送信はしないモック）"
-          ],
-          en: [
-            "Designed and built 8 pages: top, plans, booking, contact, studio, company, careers and terms",
-            "Built a scene picker that highlights the recommended plan",
-            "Made the booking form update the estimate as plans and options change (a mock that never submits)"
-          ]
-        },
-        tech: ["HTML / CSS / JavaScript", "Vercel"],
-        role: { ja: "提案用デモ（構成〜実装〜公開）", en: "Proposal demo (structure, implementation, launch)" },
-        result: { ja: "提案用のデモとして公開中。料金・数値・お客様の声はすべてサンプルです。", en: "Live as a proposal demo; all prices, figures and reviews are samples." },
-        link: "https://cw-13639831.vercel.app/",
-        img: "assets/photojapan-thumb.jpg",
-        phph: "photo-service-site"
-      },
-      {
-        id: "lp-grspace",
-        cat: { ja: "紹介サイト", en: "Intro site" },
-        title: { ja: "カメラアカウント紹介サイト", en: "Photo-account intro site" },
-        summary: {
-          ja: "自身の写真 Instagram（@nyagagram）の紹介・導線サイト。サイトから Instagram へ遷移できます。",
-          en: "An intro and gateway site for my photography Instagram (@nyagagram). Visitors flow straight through to Instagram."
-        },
-        challenge: {
-          ja: "写真アカウントの世界観を伝え、フォローへの導線をつくりたかった。",
-          en: "I wanted to convey the feel of the photo account and create a clean path to follow it."
-        },
-        did: {
-          ja: ["写真を主役にしたミニマルな構成を設計", "Instagram への導線を実装"],
-          en: ["Designed a minimal, photo-first layout", "Built the flow through to Instagram"]
-        },
-        tech: ["HTML / CSS / JavaScript", "Vercel"],
-        role: { ja: "個人開発（企画〜実装）", en: "Personal build (concept to implementation)" },
-        result: { ja: "公開・運用中。Instagram と相互送客。", en: "Live and in use; mutual traffic with Instagram." },
-        link: "https://gr-space-nagano.vercel.app/",
-        img: "assets/grspace-thumb.jpg",
-        phph: "gr-space-intro"
-      },
-      {
-        id: "lp-proto",
-        archived: true,
-        cat: { ja: "試作 LP", en: "Prototype LP" },
-        title: { ja: "AI 制作フロー検証 LP", en: "AI-flow validation LP" },
-        summary: {
-          ja: "AI を活用した制作フローの検証を兼ねて構築した試作 LP。表示速度と導線設計にこだわりました。",
-          en: "A prototype landing page built to validate an AI-assisted production flow, with care for speed and user flow."
-        },
-        challenge: {
-          ja: "LP 制作の型（構成・コピー・実装・デプロイ）を短期間で確立し、案件にそのまま転用できる状態にしたかった。",
-          en: "I wanted a repeatable LP playbook — structure, copy, implementation, deployment — ready to reuse on client work."
-        },
-        did: {
-          ja: ["構成・コピー設計から実装まで担当", "表示パフォーマンスを最適化", "クラウドへデプロイ・公開"],
-          en: ["Owned structure, copy and implementation", "Optimised loading performance", "Deployed and shipped to the cloud"]
-        },
-        tech: ["HTML / CSS / JavaScript", "Google Cloud Run"],
-        role: { ja: "個人開発（検証）", en: "Personal build (validation)" },
-        result: { ja: "制作フローを確立し、以降の LP・HP 案件の土台に。（現在は公開終了）", en: "Established the production flow that later web and LP work builds on. (No longer publicly hosted.)" },
-        img: "assets/lp-thumb.jpg",
-        phph: "landing-page"
-      }
-    ]
+    result: { ja: "制作したサイトをまとめて見られるカタログとして公開中。", en: "Live as a single place to browse the sites I have built." },
+    link: "https://kaname-sites.vercel.app",
+    img: "assets/kaname-thumb.jpg",
+    phph: "site-catalogue"
   },
   {
     id: "ec",
-    group: "D",
+    group: "A",
     cat: { ja: "EC サイト", en: "E-commerce" },
     title: { ja: "個人向けアパレル EC サイト", en: "Apparel e-commerce site" },
     summary: {
@@ -532,7 +371,7 @@ window.WORKS = [
   },
   {
     id: "shift",
-    group: "D",
+    group: "A",
     confidential: true,
     cat: { ja: "業務改善 / GAS", en: "Ops automation / GAS" },
     title: { ja: "シフト管理システム", en: "Shift management system" },
