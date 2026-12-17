@@ -330,15 +330,18 @@
   /* ---------------- Theme ---------------- */
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
     if (window.HeroFX) window.HeroFX.setTheme();
   }
   function initTheme() {
-    let theme = localStorage.getItem("theme");
-    if (!theme) theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-    applyTheme(theme);
+    // Dark is the default. Only a click is saved, under "theme-choice": the old
+    // "theme" key was written on every visit, so it does not reflect a choice.
+    applyTheme(localStorage.getItem("theme-choice") === "light" ? "light" : "dark");
     const btn = document.getElementById("theme-btn");
-    if (btn) btn.addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light"));
+    if (btn) btn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      localStorage.setItem("theme-choice", next);
+      applyTheme(next);
+    });
   }
 
   /* ---------------- Language ---------------- */

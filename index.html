@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
-    /* Set theme before first paint to avoid a flash + an on-load color transition. */
+    /* Set theme before first paint to avoid a flash + an on-load color transition.
+       Dark is the default; only a choice made with the theme button overrides it. */
     (function () {
       try {
-        var t = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.setAttribute("data-theme", localStorage.getItem("theme-choice") === "light" ? "light" : "dark");
       } catch (e) {}
     })();
   </script>
